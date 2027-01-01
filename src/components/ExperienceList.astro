@@ -1,0 +1,23 @@
+---
+import { getCollection } from "astro:content";
+
+const roles = (await getCollection("experience")).sort(
+  (a, b) => a.data.order - b.data.order,
+);
+---
+
+<ul class="entry-list">
+  {
+    roles.map((role) => (
+      <li class="entry">
+        <div class="entry__row">
+          <span class="entry__title">
+            {role.data.title} — {role.data.company}
+          </span>
+          <span class="entry__meta">{role.data.date}</span>
+        </div>
+        {role.body?.trim() && <p class="entry__copy">{role.body.trim()}</p>}
+      </li>
+    ))
+  }
+</ul>

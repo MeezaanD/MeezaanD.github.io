@@ -57,6 +57,37 @@ const cta = defineCollection({
     }),
 });
 
+const awards = defineCollection({
+    loader: glob({ pattern: '**/*.json', base: 'src/content/awards' }),
+    schema: z.array(
+        z.object({
+            title: z.string(),
+            year: z.string(),
+            order: z.number(),
+        }),
+    ),
+});
+
+const profile = defineCollection({
+    loader: glob({ pattern: '**/*.md', base: 'src/content/profile' }),
+    schema: z.object({
+        role: z.string(),
+        statement: z.string(),
+        intro: z.array(z.string()),
+    }),
+});
+
+const skills = defineCollection({
+    loader: glob({ pattern: '**/*.json', base: 'src/content/skills' }),
+    schema: z.array(
+        z.object({
+            title: z.string(),
+            description: z.string(),
+            order: z.number(),
+        }),
+    ),
+});
+
 const transcript = defineCollection({
     loader: glob({ pattern: '**/*.json', base: 'src/content/transcript' }),
     schema: z.array(
@@ -113,6 +144,9 @@ export const collections = {
     experience,
     education,
     cta,
+    awards,
+    profile,
+    skills,
     transcript,
     now,
 };
