@@ -1,0 +1,32 @@
+[
+    {
+        "title": "React, Next.js & TypeScript",
+        "description": "Stateful product UIs and server-rendered web apps where type safety and fast iteration matter.",
+        "order": 1
+    },
+    {
+        "title": "Vue.js, Nuxt.js & Astro",
+        "description": "Choosing the right framework per product constraint, from clean reactivity to content-first performance.",
+        "order": 2
+    },
+    {
+        "title": "React Native",
+        "description": "Cross-platform iOS and Android delivery grounded in real mobile UX and ecosystem patterns.",
+        "order": 3
+    },
+    {
+        "title": "PHP, WordPress, CSS & UI/UX",
+        "description": "Commerce-structured sites, data flow, SEO, and clear navigation design.",
+        "order": 4
+    },
+    {
+        "title": "Node.js, Firebase & AI Workflows",
+        "description": "Core APIs and AI-assisted development to accelerate prototyping, refactoring, and edge-case exploration.",
+        "order": 5
+    },
+    {
+        "title": "AWS Suite & Cloud Resources",
+        "description": "Well versed in the AWS suite and its resources, always upskilling, and handling each edge case as the project or product requires.",
+        "order": 6
+    }
+]

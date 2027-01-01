@@ -3,33 +3,23 @@ import { site } from "../data/site";
 
 const pathname = Astro.url.pathname;
 const isActive = (href: string) =>
-  href.startsWith("/#")
-    ? pathname === "/" && href === "/#work"
-    : href === "/"
+  href === "/"
     ? pathname === "/"
-    : href.startsWith("mailto:")
-      ? false
-      : pathname.startsWith(href);
+    : href.startsWith("/") && pathname.startsWith(href);
 ---
 
-<header
-  class="site-nav"
->
-  <nav class="site-nav__inner" aria-label="Primary navigation">
-    <a href="/" class="inline-flex items-center" aria-label={site.domain}>
-      <img
-        src="/meezaan-dev-logo.png"
-        alt=""
-        class="site-nav__logo"
-      />
-    </a>
+<header class="site-nav">
+  <a href="/" class="site-nav__brand" aria-label={`${site.name} — Home`}>
+    <span class="site-nav__name">{site.name}</span>
+    <span class="site-nav__domain">{site.domain}</span>
+  </a>
 
-    <div class="site-nav__links">
+  <div class="site-nav__right">
+    <nav class="site-nav__links" aria-label="Primary navigation">
       {
         site.navigation.map((item) => (
           <a
             href={item.href}
-            data-nav-link={item.href.startsWith("/#") ? true : undefined}
             class:list={[
               "site-nav__link",
               isActive(item.href) && "site-nav__link--active",
@@ -40,70 +30,84 @@ const isActive = (href: string) =>
           </a>
         ))
       }
-    </div>
+    </nav>
 
     <button
-      id="mobile-menu-btn"
-      class="site-nav__menu-button"
-      aria-label="Open navigation"
-      aria-expanded="false"
-      aria-controls="mobile-menu"
+      id="theme-toggle"
+      class="theme-toggle"
+      type="button"
+      aria-label="Switch to dark theme"
+      title="Toggle theme"
     >
-      <span>Menu</span>
       <svg
-        class="h-4 w-4"
+        class="theme-toggle__icon theme-toggle__icon--moon"
+        viewBox="0 0 24 24"
         fill="none"
         stroke="currentColor"
-        viewBox="0 0 24 24"
+        stroke-width="1.8"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
       >
-        <path
-          stroke-linecap="round"
-          stroke-width="2"
-          d="M4 6h16M4 12h16M4 18h16"></path>
+        <path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8Z"></path>
+      </svg>
+      <svg
+        class="theme-toggle__icon theme-toggle__icon--sun"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.8"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+      >
+        <circle cx="12" cy="12" r="4"></circle>
+        <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
       </svg>
     </button>
-  </nav>
-
-  <div id="mobile-menu" class="site-nav__mobile hidden">
-    <div class="site-nav__mobile-inner">
-      {
-        site.navigation.map((item) => (
-          <a
-            href={item.href}
-            data-nav-link={item.href.startsWith("/#") ? true : undefined}
-            class:list={[
-              "site-nav__mobile-link",
-              isActive(item.href) && "site-nav__mobile-link--active",
-            ]}
-          >
-            {item.label}
-          </a>
-        ))
-      }
-    </div>
   </div>
 </header>
 
 <script>
-  const menuButton = document.getElementById("mobile-menu-btn");
-  const menu = document.getElementById("mobile-menu");
+  const root = document.documentElement;
+  const toggle = document.getElementById("theme-toggle");
+  const meta = document.getElementById("theme-color-meta");
+  const media = window.matchMedia("(prefers-color-scheme: dark)");
 
-  menuButton?.addEventListener("click", () => {
-    const isOpen = !menu?.classList.contains("hidden");
-    menu?.classList.toggle("hidden", isOpen);
-    menuButton.setAttribute("aria-expanded", String(!isOpen));
-    menuButton.setAttribute(
+  const applyTheme = (theme) => {
+    root.dataset.theme = theme;
+    toggle?.setAttribute(
       "aria-label",
-      isOpen ? "Open navigation" : "Close navigation",
+      theme === "dark" ? "Switch to light theme" : "Switch to dark theme",
     );
+    toggle?.setAttribute("aria-pressed", String(theme === "dark"));
+    meta?.setAttribute("content", theme === "dark" ? "#151516" : "#f8f8f6");
+  };
+
+  const currentTheme = () => (root.dataset.theme === "dark" ? "dark" : "light");
+
+  applyTheme(currentTheme());
+
+  toggle?.addEventListener("click", () => {
+    const next = currentTheme() === "dark" ? "light" : "dark";
+    applyTheme(next);
+    try {
+      localStorage.setItem("theme", next);
+    } catch {
+      // The toggle still works for this page view without storage access.
+    }
   });
 
-  menu?.querySelectorAll("a").forEach((link) => {
-    link.addEventListener("click", () => {
-      menu?.classList.add("hidden");
-      menuButton?.setAttribute("aria-expanded", "false");
-      menuButton?.setAttribute("aria-label", "Open navigation");
-    });
-  });
+  media.addEventListener("change", (event) => {
+    let stored = null;
+    try {
+      stored = localStorage.getItem("theme");
+    } catch {
+      stored = null;
+    }
 
+    if (stored !== "light" && stored !== "dark") {
+      applyTheme(event.matches ? "dark" : "light");
+    }
+  });
 </script>

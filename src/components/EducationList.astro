@@ -1,0 +1,27 @@
+---
+import { getCollection } from "astro:content";
+
+interface Props {
+  limit?: number;
+}
+
+const { limit } = Astro.props;
+const entries = (await getCollection("education")).sort(
+  (a, b) => a.data.order - b.data.order,
+);
+const visibleEntries =
+  typeof limit === "number" ? entries.slice(0, limit) : entries;
+---
+
+<ul class="entry-list entry-list--compact">
+  {
+    visibleEntries.map((entry) => (
+      <li class="entry entry--inline">
+        <span class="entry__title">
+          {entry.data.title} — {entry.data.institution}
+        </span>
+        <span class="entry__meta">{entry.data.date}</span>
+      </li>
+    ))
+  }
+</ul>

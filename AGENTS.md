@@ -46,7 +46,7 @@ This file owns:
 - primary navigation
 - social links
 - product links
-- references like CV and transcript
+- references like the academic transcript
 - site-wide contact metadata
 
 Do not duplicate nav, footer, contact, or external-link data across components when `site.ts` can be extended instead.

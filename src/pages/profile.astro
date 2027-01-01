@@ -1,34 +1,34 @@
 ---
-import { getCollection } from "astro:content";
+import { getEntry } from "astro:content";
 import Layout from "../layouts/Layout.astro";
+import ExperienceList from "../components/ExperienceList.astro";
+import EducationList from "../components/EducationList.astro";
 
-const experience = (await getCollection("experience")).sort(
-  (a, b) => a.data.order - b.data.order,
-);
+const profile = await getEntry("profile", "index");
+if (!profile) throw new Error("Profile content is missing");
 ---
 
 <Layout
   title="Profile | Meezaan Davids"
-  description="The work and experience behind Meezaan Davids's frontend practice."
+  description="The work and experience behind Meezaan Davids's software and product engineering practice."
 >
-  <div class="content-page" aria-labelledby="profile-heading">
-    <header class="content-page__header">
-      <p class="page-kicker">Background</p>
-      <h1 id="profile-heading">Built by repetition.</h1>
-      <p>Frontend systems, product edges, and the small details users actually feel.</p>
-    </header>
+  <header class="page-header">
+    <p class="section-label">Profile</p>
+    <h1 class="page-title">Background</h1>
+    <p class="body-copy">{profile.data.role}</p>
+  </header>
 
-    <div class="profile-list">
-      {experience.map((role) => (
-        <article class="profile-list__item">
-          <div>
-            <p class="profile-list__date">{role.data.date}</p>
-            <h2>{role.data.title}</h2>
-            <p class="profile-list__company">{role.data.company}</p>
-          </div>
-          <p>{role.body}</p>
-        </article>
-      ))}
-    </div>
-  </div>
+  <section class="resume-section" aria-labelledby="profile-experience">
+    <h2 id="profile-experience" class="section-label">Experience</h2>
+    <ExperienceList />
+  </section>
+
+  <section class="resume-section" aria-labelledby="profile-education">
+    <h2 id="profile-education" class="section-label">Education</h2>
+    <EducationList />
+  </section>
+
+  <nav class="link-row" aria-label="References">
+    <a class="text-link" href="/transcript">Academic transcript</a>
+  </nav>
 </Layout>
